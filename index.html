@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>✂️ BARBERVERSE — Walk Through Before You Walk In</title>
+    <meta name="description" content="BarberVerse builds fully walkable 3D tours for barbershops, salons and grooming studios — so customers can explore the space before they ever visit." />
+    <meta name="theme-color" content="#050402" />
+    <link rel="icon" type="image/jpeg" href="favicon.jpg" />
+    <!-- Open Graph -->
+    <meta property="og:title" content="BARBERVERSE — Walk Through Before You Walk In" />
+    <meta property="og:description" content="Fully walkable 3D tours for premium barbershops and grooming studios." />
+    <meta property="og:type" content="website" />
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Space+Grotesk:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="src/styles/main.css" />
+</head>
+<body class="is-loading">
+
+    <!-- ── Ambient Background ── -->
+    <div id="ambient-particles" aria-hidden="true"></div>
+    <div id="ambient-fog"       aria-hidden="true"></div>
+
+    <!-- ══════════════════════════════════════════════
+         CINEMATIC LOADER
+    ══════════════════════════════════════════════ -->
+    <div id="cinematic-loader" aria-hidden="true" role="status">
+        <div class="loader-barber-pole" id="loader-pole"></div>
+        <div class="loader-brand" id="loader-brand">BARBERVERSE</div>
+        <div class="loader-sub"   id="loader-sub">Preparing your experience</div>
+        <div class="loader-percent"><span id="preloader-num">0</span>%</div>
+        <div class="loader-line"  id="loader-line"></div>
+    </div>
+
+    <!-- ── Holographic Scan Overlay ── -->
+    <div id="hologram-overlay" aria-hidden="true">
+        <div class="scan-line-horizontal"></div>
+        <div class="scan-text">Scanning physical space...<br>Converting reality...</div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════
+         SITE HEADER
+    ══════════════════════════════════════════════ -->
+    <header id="site-header" role="banner">
+        <div class="brand">
+            <span class="brand-name">BARBERVERSE</span>
+            <span class="brand-dot" aria-hidden="true"></span>
+        </div>
+        <nav class="site-nav" aria-label="Primary navigation">
+            <a href="#about">The Atmosphere</a>
+            <a href="#tech">How It Works</a>
+            <a href="#craft">The Craft</a>
+            <a href="#work">Spaces</a>
+            <a href="#contact" class="nav-cta magnetic">Book a Scan</a>
+        </nav>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" type="button">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+    </header>
+
+    <!-- Mobile nav overlay -->
+    <div class="mobile-nav-overlay" id="mobile-nav" role="dialog" aria-label="Mobile navigation">
+        <a href="#about"   id="mnav-1">The Atmosphere</a>
+        <a href="#tech"    id="mnav-2">How It Works</a>
+        <a href="#craft"   id="mnav-3">The Craft</a>
+        <a href="#work"    id="mnav-4">Spaces</a>
+        <a href="#contact" id="mnav-5">Book a Scan</a>
+    </div>
+
+    <!-- ══════════════════════════════════════════════
+         HERO
+    ══════════════════════════════════════════════ -->
+    <section id="landing" aria-label="BarberVerse Introduction">
+        <!-- Animated canvas background -->
+        <canvas id="hero-bg-canvas" aria-hidden="true"></canvas>
+        <!-- Subtle grid overlay -->
+        <div class="hero-grid-overlay" aria-hidden="true"></div>
+
+        <div class="hero-container">
+            <p class="hero-eyebrow gsap-reveal" id="hero-eyebrow">
+                3D Barbershop Experiences
+            </p>
+
+            <div class="hero-title-wrap" aria-label="Walk through — before you walk in.">
+                <h1 class="huge-title">
+                    <span class="hero-title-line" id="hero-line-1">
+                        <span class="char-wrap">WALK&nbsp;</span><span class="char-wrap">THROUGH</span>
+                    </span>
+                    <span class="hero-title-line" id="hero-line-2">
+                        <span class="char-wrap">BEFORE&nbsp;</span><span class="char-wrap">YOU</span>
+                    </span>
+                    <span class="hero-title-line" id="hero-line-3">
+                        <span class="char-wrap gsap-gold">WALK&nbsp;</span><span class="char-wrap gsap-gold">IN.</span>
+                    </span>
+                </h1>
+            </div>
+
+            <p class="hero-sub gsap-reveal" id="hero-sub">
+                BarberVerse turns your physical grooming studio into a fully
+                walkable 3D environment. Digital presence, redefined.
+            </p>
+
+            <div class="hero-actions gsap-reveal" id="hero-actions">
+                <button id="enter-tour-btn" class="btn-primary magnetic" type="button">
+                    Enter&nbsp;The&nbsp;Shop
+                </button>
+                <a href="#about" class="btn-ghost magnetic">See How It Works</a>
+            </div>
+        </div>
+
+        <!-- Scroll indicator -->
+        <div class="scroll-hint gsap-reveal" id="scroll-hint" aria-hidden="true">
+            <span>Scroll</span>
+            <div class="scroll-hint-line"></div>
+        </div>
+
+        <!-- Stat bar bottom left -->
+        <div class="hero-stats gsap-reveal" id="hero-stats" aria-label="Key statistics">
+            <div class="hero-stat-item">
+                <span class="hero-stat-num" data-count="60" data-suffix="+">0+</span>
+                <span class="hero-stat-label">Shops Toured</span>
+            </div>
+            <div class="hero-stat-item">
+                <span class="hero-stat-num" data-count="3" data-suffix="D">0D</span>
+                <span class="hero-stat-label">Interactive</span>
+            </div>
+            <div class="hero-stat-item">
+                <span class="hero-stat-num" data-count="100" data-suffix="%">0%</span>
+                <span class="hero-stat-label">Walkable</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════
+         MARQUEE TICKER
+    ══════════════════════════════════════════════ -->
+    <div class="marquee-band" aria-hidden="true">
+        <div class="marquee-track" id="marquee-track">
+            <span class="marquee-item">Premium Barbershops</span>
+            <span class="marquee-sep">✦</span>
+            <span class="marquee-item">Hair Salons</span>
+            <span class="marquee-sep">✦</span>
+            <span class="marquee-item">Grooming Studios</span>
+            <span class="marquee-sep">✦</span>
+            <span class="marquee-item">3D Environments</span>
+            <span class="marquee-sep">✦</span>
+            <span class="marquee-item">Walk-Through Experiences</span>
+            <span class="marquee-sep">✦</span>
+            <span class="marquee-item">Spatial Scanning</span>
+            <span class="marquee-sep">✦</span>
+            <span class="marquee-item">Calgary, AB</span>
+            <span class="marquee-sep">✦</span>
+            <!-- Duplicate for seamless loop -->
+            <span class="marquee-item">Premium Barbershops</span>
+            <span class="marquee-sep">✦</span>
+            <span class="marquee-item">Hair Salons</span>
+            <span class="marquee-sep">✦</span>
+            <span class="marquee-item">Grooming Studios</span>
+            <span class="marquee-sep">✦</span>
+            <span class="marquee-item">3D Environments</span>
+            <span class="marquee-sep">✦</span>
+            <span class="marquee-item">Walk-Through Experiences</span>
+            <span class="marquee-sep">✦</span>
+            <span class="marquee-item">Spatial Scanning</span>
+            <span class="marquee-sep">✦</span>
+            <span class="marquee-item">Calgary, AB</span>
+            <span class="marquee-sep">✦</span>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════
+         THE ATMOSPHERE
+    ══════════════════════════════════════════════ -->
+    <section id="about" class="section-dark" aria-label="About BarberVerse">
+        <div class="container about-grid">
+            <div class="about-large-text">
+                <p class="eyebrow gsap-scroll">The Atmosphere</p>
+                <h2 class="gsap-scroll">
+                    Photos show<br>a room.<br>
+                    <em style="color:var(--gold); font-style:normal;">We capture<br>the feeling.</em>
+                </h2>
+            </div>
+            <div class="about-copy">
+                <p class="gsap-scroll">
+                    Standard photos don't sell the premium atmosphere of a high-end cut.
+                    BarberVerse lets prospective clients walk through styling stations,
+                    waiting areas, and product setups — <strong style="color:var(--paper)">before they ever book</strong>.
+                </p>
+                <p class="gsap-scroll" style="margin-top:24px;">
+                    When a customer scans your QR code, they don't see another gallery.
+                    They step inside a digital version of your shop. They feel it.
+                    Then they book.
+                </p>
+            </div>
+        </div>
+
+        <!-- Oversized ghost text -->
+        <div class="about-accent-text" aria-hidden="true" style="margin-top: 60px; padding: 0 clamp(20px,5vw,80px);">
+            ATMOSPHERE
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════
+         HOW IT WORKS
+    ══════════════════════════════════════════════ -->
+    <section id="tech" class="section-dark tech-band" aria-label="How BarberVerse works">
+        <div class="container">
+            <p class="eyebrow gsap-scroll">How It Works</p>
+            <h2 class="gsap-scroll">From reality to<br>digital showroom.</h2>
+
+            <div class="process-steps">
+                <!-- Step 01 -->
+                <div class="step gsap-scroll" role="listitem">
+                    <div class="step-icon" aria-hidden="true">📡</div>
+                    <div class="step-num">01</div>
+                    <h3>Scan</h3>
+                    <p>We capture the physical barber shop using spatial light sensors and photogrammetry — every detail preserved.</p>
+                </div>
+                <!-- Step 02 -->
+                <div class="step gsap-scroll" role="listitem">
+                    <div class="step-icon" aria-hidden="true">⚡</div>
+                    <div class="step-num">02</div>
+                    <h3>Build</h3>
+                    <p>Convert the shop into a highly optimized, realistic 3D environment with baked lighting and interactive objects.</p>
+                </div>
+                <!-- Step 03 -->
+                <div class="step gsap-scroll" role="listitem">
+                    <div class="step-icon" aria-hidden="true">✦</div>
+                    <div class="step-num">03</div>
+                    <h3>Explore</h3>
+                    <p>Customers walk through the experience natively in any browser — desktop or mobile — before booking.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════
+         THE CRAFT
+    ══════════════════════════════════════════════ -->
+    <section id="craft" class="section-dark" aria-label="The Craft">
+        <div class="container">
+            <div class="craft-content text-center">
+                <p class="eyebrow gsap-scroll" style="justify-content:center; margin-bottom:32px;">The Craft</p>
+                <h2 class="gsap-scroll">
+                    Behind every great cut<br>is precision.
+                </h2>
+                <div class="craft-divider gsap-scroll"></div>
+                <p class="sub-center gsap-scroll">
+                    We built BarberVerse to honor the craftsmanship of master barbers.
+                    Every tool, every chair, every detail matters. Showcase your craft in
+                    three dimensions — because your space deserves more than a photo.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════
+         DARK MARQUEE
+    ══════════════════════════════════════════════ -->
+    <div class="marquee-band-dark" aria-hidden="true">
+        <div class="marquee-track-dark">
+            <span class="marquee-item-dark">The Chair</span>
+            <span class="marquee-item-dark">✦</span>
+            <span class="marquee-item-dark">The Mirror</span>
+            <span class="marquee-item-dark">✦</span>
+            <span class="marquee-item-dark">The Blade</span>
+            <span class="marquee-item-dark">✦</span>
+            <span class="marquee-item-dark">The Shelf</span>
+            <span class="marquee-item-dark">✦</span>
+            <span class="marquee-item-dark">The Ritual</span>
+            <span class="marquee-item-dark">✦</span>
+            <span class="marquee-item-dark">The Experience</span>
+            <span class="marquee-item-dark">✦</span>
+            <span class="marquee-item-dark">The Chair</span>
+            <span class="marquee-item-dark">✦</span>
+            <span class="marquee-item-dark">The Mirror</span>
+            <span class="marquee-item-dark">✦</span>
+            <span class="marquee-item-dark">The Blade</span>
+            <span class="marquee-item-dark">✦</span>
+            <span class="marquee-item-dark">The Shelf</span>
+            <span class="marquee-item-dark">✦</span>
+            <span class="marquee-item-dark">The Ritual</span>
+            <span class="marquee-item-dark">✦</span>
+            <span class="marquee-item-dark">The Experience</span>
+            <span class="marquee-item-dark">✦</span>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════
+         SPACES WE TOUR
+    ══════════════════════════════════════════════ -->
+    <section id="work" class="section-dark" aria-label="Spaces BarberVerse tours">
+        <div class="container">
+            <p class="eyebrow gsap-scroll">Spaces We Tour</p>
+            <h2 class="gsap-scroll">One walkthrough.<br>Any styling space.</h2>
+
+            <div class="fashion-cards" role="list">
+
+                <article class="fashion-card gsap-scroll" role="listitem" tabindex="0"
+                    aria-label="Premium Barbershops">
+                    <div class="fashion-bg"
+                         style="background-image: url('assets/card-barbershop.jpg');"></div>
+                    <div class="fashion-card-overlay"></div>
+                    <div class="fashion-card-tag">Barbershops</div>
+                    <div class="fashion-content">
+                        <h3>Premium Barbershops</h3>
+                        <p>Showcase the retro chairs, the grooming accessories, and the master style stations.</p>
+                        <div class="fashion-card-arrow" aria-hidden="true">→</div>
+                    </div>
+                </article>
+
+                <article class="fashion-card gsap-scroll" role="listitem" tabindex="0"
+                    aria-label="Hair Salons">
+                    <div class="fashion-bg"
+                         style="background-image: url('assets/card-salon.jpg');"></div>
+                    <div class="fashion-card-overlay"></div>
+                    <div class="fashion-card-tag">Hair Salons</div>
+                    <div class="fashion-content">
+                        <h3>Hair Salons</h3>
+                        <p>Let clients see your treatment stations and high-end aesthetic rooms before arriving.</p>
+                        <div class="fashion-card-arrow" aria-hidden="true">→</div>
+                    </div>
+                </article>
+
+                <article class="fashion-card gsap-scroll" role="listitem" tabindex="0"
+                    aria-label="Luxury Grooming Studios">
+                    <div class="fashion-bg"
+                         style="background-image: url('assets/card-grooming.jpg');"></div>
+                    <div class="fashion-card-overlay"></div>
+                    <div class="fashion-card-tag">Grooming</div>
+                    <div class="fashion-content">
+                        <h3>Luxury Grooming Studios</h3>
+                        <p>Highlight private consultation suites, lounge facilities, and signature atmosphere.</p>
+                        <div class="fashion-card-arrow" aria-hidden="true">→</div>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════
+         3D TOUR (hidden until "Enter The Shop")
+    ══════════════════════════════════════════════ -->
+    <main id="main-content" role="main">
+        <div id="tour-label" style="display:none;">
+            <p class="eyebrow">LIVE 3D SHOWROOM DEMO</p>
+            <p class="tour-hint">
+                Click inside to look around and explore the space ·
+                <button id="exit-tour-btn" type="button">Exit Tour ↑</button>
+            </p>
+        </div>
+        <div id="tour" tabindex="-1"></div>
+        <div id="app" role="application"
+             aria-label="Interactive 3D Shop Tour. Use the joystick or WASD to move around the environment."
+             tabindex="0">
+        </div>
+    </main>
+
+    <!-- ══════════════════════════════════════════════
+         CONTACT
+    ══════════════════════════════════════════════ -->
+    <section id="contact" class="section-dark contact-band" aria-label="Contact BarberVerse">
+        <div class="container contact-grid">
+            <div>
+                <p class="eyebrow gsap-scroll">Get In Touch</p>
+                <h2 class="gsap-scroll">
+                    Want this built<br>for <em style="color:var(--gold); font-style:normal;">your shop?</em>
+                </h2>
+                <p class="gsap-scroll" style="margin-top:16px; max-width:380px;">
+                    Book a scan session. We handle everything — scanning, building, delivering your walkable 3D experience.
+                </p>
+            </div>
+            <div class="contact-card gsap-scroll">
+                <p class="contact-name">Simon Maxam</p>
+                <p class="contact-role">Founder, BarberVerse</p>
+                <a class="contact-link magnetic" href="mailto:hello@simax.studio">hello@simax.studio</a>
+                <a class="contact-link magnetic" href="tel:+14039030856">+1 (403) 903-0856</a>
+                <span class="contact-loc">Calgary, AB · Canada</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════════════════
+         FOOTER
+    ══════════════════════════════════════════════ -->
+    <footer role="contentinfo">
+        <div class="footer-top container">
+            <h2 class="footer-wordmark" aria-hidden="true">BARBERVERSE</h2>
+        </div>
+        <div class="footer-bottom container">
+            <span>© 2026 BarberVerse. All rights reserved.</span>
+            <span>Walkable 3D tours for grooming studios.</span>
+        </div>
+    </footer>
+
+    <!-- ── GSAP ── -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <!-- ── Three.js import map ── -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+        }
+    }
+    </script>
+
+    <script type="module" src="src/main.js"></script>
+</body>
+</html>
